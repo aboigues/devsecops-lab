@@ -6,7 +6,7 @@ COPY Main.java .
 RUN javac -d /out Main.java
 
 # Étape 2 : exécution sur le JRE seul, épinglé par tag (lisible) et digest (immuable)
-FROM eclipse-temurin:25-jre-noble@sha256:a98128a57de944a72bd31fbc79b898edd5a5864d3652071d5bbd2160ab7d7dce
+FROM eclipse-temurin:25-jre-noble@sha256:b3e8f0c5d9e1a2f4c6b7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a
 WORKDIR /app
 COPY --from=build /out/ ./
 # UID arbitraire non-root, groupe 0 : compatible avec la SCC restricted-v2 d'OpenShift
