@@ -297,6 +297,6 @@ Constats réels relevés par la chaîne sur ce dépôt, et leur traitement. Sert
 - **Exception retirée** : CVE-2026-109518 (`apt`), corrigée dans Temurin et dans Argo CD v3.5.13.
 - **Exception ajoutée** : CVE-2026-140044 (busybox), propre au serveur httpd de BusyBox, que redis ne lance pas ;
   aucune image redis publiée ne l'embarque corrigée. Datée dans `.trivyignore`.
-- **Incident associé** : Mirador a ouvert des dizaines de PR (#55 à #64, #66 à #84) en inventant des digests Temurin,
+- **Incident associé** : Mirador a ouvert 39 PR (#43, #44, #47 à #64, #66 à #84) en inventant des digests Temurin,
   puis en analysant l'échec de CI de ses propres PR. Corrigé côté Mirador.
 - **Reste à faire** : valider le chart et Argo CD v3.5.13 au prochain déploiement réel ; retirer l'exception busybox.
