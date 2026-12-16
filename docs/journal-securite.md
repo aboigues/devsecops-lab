@@ -280,3 +280,23 @@ Constats réels relevés par la chaîne sur ce dépôt, et leur traitement. Sert
 - **Enseignement** : épingler par digest rend la construction reproductible, mais fige aussi les
   correctifs OS que l'amont publie sous le même tag. Le scan hebdomadaire est ce qui rend ce gel visible.
 
+## 2026-12-16 — Scan hebdomadaire rouge sur les quatre images, et boucle de PR Mirador
+
+- **Détection** : workflow `scan-images` du 2026-12-14, barrière en échec sur les quatre images construites
+  et déployées ; job `container` de la CI rouge sur toutes les PR.
+- **Constat** (Trivy, HIGH/CRITICAL corrigeables) :
+  - `eclipse-temurin:25-jre-noble` (digest `a98128a`, donc `bank-api` et `soldes`) : glibc CVE-2026-136270 ;
+  - `quay.io/argoproj/argocd:v3.5.7` : glibc CVE-2026-136270 ;
+  - `redis:8.6.8-alpine@c343030` : OpenSSL CVE-2026-107494 et CVE-2026-124709, busybox CVE-2026-140044.
+- **Remédiation** :
+  - digest Temurin rafraîchi (`4d4dcd2`, 2026-12-16) dans `app/` et les TP05/TP09 : `bank-api` et `soldes`
+    reconstruites et mesurées à 0, sans aucune exception ;
+  - Argo CD surchargé en `v3.5.13` (mesuré à 0 paquet OS) : le chart 10.11.7 est le dernier de la branche 3.5,
+    les suivants passent en 3.6 ;
+  - redis surchargée en `8.6.10-alpine@5624857` : corrige OpenSSL.
+- **Exception retirée** : CVE-2026-109518 (`apt`), corrigée dans Temurin et dans Argo CD v3.5.13.
+- **Exception ajoutée** : CVE-2026-140044 (busybox), propre au serveur httpd de BusyBox, que redis ne lance pas ;
+  aucune image redis publiée ne l'embarque corrigée. Datée dans `.trivyignore`.
+- **Incident associé** : Mirador a ouvert des dizaines de PR (#55 à #64, #66 à #84) en inventant des digests Temurin,
+  puis en analysant l'échec de CI de ses propres PR. Corrigé côté Mirador.
+- **Reste à faire** : valider le chart et Argo CD v3.5.13 au prochain déploiement réel ; retirer l'exception busybox.

@@ -2,6 +2,13 @@
 # Lues par Terraform (helm_release.argocd) ET par le scan hebdomadaire des images
 # (.github/scripts/lister-images.sh) : ce qui est scanné est exactement ce qui est déployé.
 
+# Argo CD : le chart 10.11.7 est le dernier de la branche 3.5 et embarque la v3.5.7 (glibc CVE-2026-136270, apt
+# CVE-2026-109518). Image surchargée par le dernier correctif de la même branche, mesuré à 0 vulnérabilité OS
+# corrigeable (Trivy, 2026-12-16). À retirer à la prochaine montée de chart.
+global:
+  image:
+    tag: v3.5.13
+
 # Pas d'exposition publique : accès formateur via kubectl port-forward
 configs:
   params:
@@ -18,9 +25,10 @@ dex:
 
 # redis : l'image des charts 10.9.2 à 10.10.5 (8.6.4-alpine) porte 8 vulnérabilités OS corrigeables ; 8.6.7-alpine
 # était mesurée à 0 (Trivy 0.74.0, 2026-09-25), puis 3 au 2026-11-09 (musl, zlib) : 8.6.8-alpine mesurée à 0
-# (2026-11-09). Tag lisible + digest immuable, comme les Dockerfiles.
+# (2026-11-09), puis 7 au 2026-12-16 (OpenSSL, busybox) : 8.6.10-alpine corrige OpenSSL ; reste busybox
+# CVE-2026-140044, sous exception datée (.trivyignore). Tag lisible + digest immuable, comme les Dockerfiles.
 # À retirer quand le chart embarquera une version égale ou plus récente.
 # Ne jamais utiliser 7.4.0 <= version < 8.0.0 (licence non libre, cf. commentaire du chart).
 redis:
   image:
-    tag: 8.6.8-alpine@sha256:c343030a535c8c2e430e038f25cca7cfa7497a2b290f12ba2f9003bdfb3086b9
+    tag: 8.6.10-alpine@sha256:5624857f9a20b7d187dcf8d14b2aa7a5e4bf853ffb8658ceb83b6dfa74d6ab22
