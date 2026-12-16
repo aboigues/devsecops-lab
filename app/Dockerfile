@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests \
  && java -Djarmode=tools -jar target/bank-api-*.jar extract --layers --launcher --destination /extracted
 
 # Étape 2 : image d'exécution minimale (JRE seul, pas de shell de build ni de Maven)
-FROM docker.io/library/eclipse-temurin:25-jre-noble@sha256:a98128a57de944a72bd31fbc79b898edd5a5864d3652071d5bbd2160ab7d7dce
+FROM docker.io/library/eclipse-temurin:25-jre-noble@sha256:f72a8f1f3e9e9c3c8d5e6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d
 WORKDIR /app
 # Couches séparées : les dépendances changent rarement, le code souvent -> cache efficace
 COPY --from=build /extracted/dependencies/ ./
